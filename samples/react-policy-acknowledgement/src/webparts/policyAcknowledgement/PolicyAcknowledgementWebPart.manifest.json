@@ -1,0 +1,24 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "a3f6e0b4-7c52-4d0e-9b61-2e8d5c1f7a49",
+  "alias": "PolicyAcknowledgementWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [{
+    "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+    "group": { "default": "Advanced" },
+    "title": { "default": "Policy Acknowledgement" },
+    "description": { "default": "Lets staff confirm they have read policies, and shows managers who is outstanding." },
+    "officeFabricIconFontName": "Certificate",
+    "properties": {
+      "useDemoData": true,
+      "policiesLibraryTitle": "Policies",
+      "acknowledgementsListTitle": "Policy Acknowledgements",
+      "dueSoonDays": 7
+    }
+  }]
+}

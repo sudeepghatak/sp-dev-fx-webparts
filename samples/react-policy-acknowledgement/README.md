@@ -1,0 +1,99 @@
+# Policy Acknowledgement
+
+## Summary
+
+A SharePoint Framework web part that lets staff confirm they have read policy documents, and shows managers and compliance owners who is still outstanding.
+
+- **Staff** see a to-do list of the policies they must acknowledge, with due dates and overdue flags, and confirm each one with a single dialog.
+- **Policy owners** see a dashboard of completion per policy, can list the people who have not acknowledged, email a reminder, and export the results to CSV.
+- **Versions matter.** An acknowledgement only counts for the version of the policy it was made against. When the `PolicyVersion` of a document changes, everyone is asked again.
+
+The web part ships with demo data turned on, so it renders a working example with no setup.
+
+## Compatibility
+
+| | |
+| --- | --- |
+| SPFx | 1.23.2 |
+| Node.js | `>=22.14.0 <23.0.0` |
+| React | 17.0.1 |
+| Fluent UI | `@fluentui/react` 8 |
+| Toolchain | Heft |
+| Hosts | SharePoint Online (web part and full page) |
+
+Check [aka.ms/spfx-matrix](https://aka.ms/spfx-matrix) before publishing.
+
+## Prerequisites
+
+To use real data, create two lists on the site.
+
+**Policies** (document library). Add these columns:
+
+| Column | Internal name | Type | Notes |
+| --- | --- | --- | --- |
+| Version | `PolicyVersion` | Single line of text | Change it when the policy changes |
+| Due date | `DueDate` | Date and time | Optional |
+| Requires acknowledgement | `RequiresAck` | Yes/No | Only items set to Yes are shown |
+
+**Policy Acknowledgements** (custom list). Keep the default `Title` column and add:
+
+| Column | Internal name | Type |
+| --- | --- | --- |
+| Policy ID | `PolicyId` | Number |
+| Version | `PolicyVersion` | Single line of text |
+| User email | `UserEmail` | Single line of text |
+| User name | `UserName` | Single line of text |
+
+Create each column with the internal name shown (create it without spaces, then rename the display name if you wish).
+
+### Permissions
+
+The web part runs as the signed-in user, so list permissions decide what each person can do.
+
+- Give all staff **Contribute** on the acknowledgements list, but turn on **Advanced settings > Item-level permissions > Read items that were created by the user** so staff can only see their own records. Compliance owners need Read on the whole list for the dashboard to be complete.
+- The list of people on the dashboard comes from the site's user information list (`/_api/web/siteusers`). Use a site whose members are the people who must acknowledge.
+- The web part does not verify identity beyond the signed-in user. It is a record-keeping convenience, not a legally binding e-signature.
+
+## Minimal path to awesome
+
+```bash
+git clone https://github.com/pnp/sp-dev-fx-webparts.git
+cd sp-dev-fx-webparts/samples/react-policy-acknowledgement
+npm install
+npm run build
+```
+
+Upload `sharepoint/solution/react-policy-acknowledgement.sppkg` to the tenant app catalog, add the app to a site, then add the **Policy Acknowledgement** web part to a page. To debug, run `npm run start`.
+
+In the property pane, turn **Use demo data** off and enter the titles of your two lists.
+
+## Features
+
+- Employee to-do list with overdue and due-soon status
+- Acknowledge dialog with a link to the document and an explicit confirmation
+- Version-aware acknowledgements with a "please acknowledge again" prompt
+- Compliance dashboard with per-policy completion and a list of outstanding people
+- Email reminder (opens your mail client with the outstanding people in Bcc)
+- CSV export of one row per person per policy, with spreadsheet formula characters escaped
+- Demo data mode, SharePoint theme support
+
+## Tests
+
+`npm run build` runs the Jest suite, which covers version-aware matching, status and sorting, completion maths and CSV escaping.
+
+## Contributors
+
+- [Sudeep Ghatak](https://github.com/sudeepghatak)
+
+## Version history
+
+| Version | Date | Comments |
+| --- | --- | --- |
+| 1.0 | TBD | Initial release |
+
+## Disclaimer
+
+**THIS CODE IS PROVIDED _AS IS_ WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, MERCHANTABILITY, OR NON-INFRINGEMENT.**
+
+<!-- Required by PnP validation. Must be an HTML img tag, not Markdown. -->
+<img src="https://m365-visitor-stats.azurewebsites.net/sp-dev-fx-webparts/samples/react-policy-acknowledgement" />

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "react-policy-acknowledgement-client-side-solution",
+    "id": "5d2355a1-eb23-4c06-951c-500b6a621edf",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.23.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Track and record staff acknowledgement of policy documents."
+      },
+      "longDescription": {
+        "default": "Track and record staff acknowledgement of policy documents."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "react-policy-acknowledgement Feature",
+        "description": "The feature that activates elements of the react-policy-acknowledgement solution.",
+        "id": "cbdf837c-1147-424e-971c-a394bb9d7005",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/react-policy-acknowledgement.sppkg"
+  }
+}

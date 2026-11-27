@@ -1,0 +1,23 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "react-policy-acknowledgement",
+    "environment": "spo",
+    "packageManager": "npm",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "useGulp": false,
+    "componentType": "webpart",
+    "template": "react",
+    "componentName": "PolicyAcknowledgement",
+    "componentDescription": "Track and record staff acknowledgement of policy documents.",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.23.2",
+    "sdksVersions": {},
+    "version": "1.23.2",
+    "libraryName": "react-policy-acknowledgement",
+    "libraryId": "5d2355a1-eb23-4c06-951c-500b6a621edf",
+    "solutionShortDescription": "Track and record staff acknowledgement of policy documents."
+  }
+}
