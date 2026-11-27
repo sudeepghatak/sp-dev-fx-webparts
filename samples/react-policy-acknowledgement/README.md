@@ -25,7 +25,13 @@ Check [aka.ms/spfx-matrix](https://aka.ms/spfx-matrix) before publishing.
 
 ## Prerequisites
 
-To use real data, create two lists on the site.
+To use real data, create two lists on the site. The quickest way is the provisioning script, which creates both lists, their columns and the item-level permissions:
+
+```powershell
+./scripts/provision-lists.ps1 -SiteUrl https://contoso.sharepoint.com/sites/compliance -ClientId <app-id> -AddSamplePolicies
+```
+
+It needs the [PnP.PowerShell](https://pnp.github.io/powershell/) module and Owner rights on the site, and it is safe to run more than once. To create the lists by hand instead, use the columns below.
 
 **Policies** (document library). Add these columns:
 
@@ -50,7 +56,7 @@ Create each column with the internal name shown (create it without spaces, then 
 
 The web part runs as the signed-in user, so list permissions decide what each person can do.
 
-- Give all staff **Contribute** on the acknowledgements list, but turn on **Advanced settings > Item-level permissions > Read items that were created by the user** so staff can only see their own records. Compliance owners need Read on the whole list for the dashboard to be complete.
+- Give all staff **Contribute** on the acknowledgements list, but turn on **Advanced settings > Item-level permissions > Read items that were created by the user** so staff can only see their own records. People with **Manage Lists** permission, such as site owners, always see every item, so the dashboard is only complete for them. Other users see only their own acknowledgements.
 - The list of people on the dashboard comes from the site's user information list (`/_api/web/siteusers`). Use a site whose members are the people who must acknowledge.
 - The web part does not verify identity beyond the signed-in user. It is a record-keeping convenience, not a legally binding e-signature.
 
