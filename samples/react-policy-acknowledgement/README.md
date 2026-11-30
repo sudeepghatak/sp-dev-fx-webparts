@@ -55,9 +55,7 @@ To see the compliance dashboard with realistic numbers, run the second script af
 ./scripts/seed-demo-data.ps1 -SiteUrl https://contoso.sharepoint.com/sites/compliance -ClientId <app-id>
 ```
 
-- About 60% of people acknowledge the current version, on a date in the last four weeks.
-- About 15% acknowledged only an older version, so they are asked again.
-- The rest have not acknowledged, so they show as outstanding or overdue.
+
 - Run `provision-lists.ps1 -AddSamplePolicies` first so the library has policies to acknowledge.
 - Use `-Emails a@contoso.com,b@contoso.com` to seed only specific people, and `-Clear` to empty the acknowledgements list first (it asks for confirmation).
 - The mix is repeatable, and reruns skip acknowledgements that already exist.
