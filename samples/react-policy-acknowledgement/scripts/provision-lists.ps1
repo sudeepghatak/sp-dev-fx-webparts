@@ -84,8 +84,7 @@ if ($AddSamplePolicies) {
     @{ Name = 'Acceptable-Use-of-AI-Tools.txt'; Version = '1.0'; Days = 7 }
   )
   foreach ($s in $samples) {
-    $file = Add-PnPFile -Folder $PoliciesLibraryTitle -FileName $s.Name -Content "Sample policy: $($s.Name). Replace with your own document."
-    Set-PnPListItem -List $PoliciesLibraryTitle -Identity $file.ListItemAllFields.Id -Values @{
+    Add-PnPFile -Folder $PoliciesLibraryTitle -FileName $s.Name -Content "Sample policy: $($s.Name). Replace with your own document." -Values @{
       PolicyVersion = $s.Version
       DueDate       = (Get-Date).AddDays($s.Days)
       RequiresAck   = $true
