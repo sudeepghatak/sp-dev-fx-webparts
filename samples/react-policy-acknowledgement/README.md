@@ -47,6 +47,25 @@ To use real data, create two lists on the site. The quickest way is the provisio
 
 It needs the [PnP.PowerShell](https://pnp.github.io/powershell/) module and Owner rights on the site, and it is safe to run more than once. To create the lists by hand instead, use the columns below.
 
+### Optional: add dummy acknowledgements
+
+To see the compliance dashboard with realistic numbers, run the second script after the first. It adds acknowledgements for the users on the site:
+
+```powershell
+./scripts/seed-demo-data.ps1 -SiteUrl https://contoso.sharepoint.com/sites/compliance -ClientId <app-id>
+```
+
+- About 60% of people acknowledge the current version, on a date in the last four weeks.
+- About 15% acknowledged only an older version, so they are asked again.
+- The rest have not acknowledged, so they show as outstanding or overdue.
+- Run `provision-lists.ps1 -AddSamplePolicies` first so the library has policies to acknowledge.
+- Use `-Emails a@contoso.com,b@contoso.com` to seed only specific people, and `-Clear` to empty the acknowledgements list first (it asks for confirmation).
+- The mix is repeatable, and reruns skip acknowledgements that already exist.
+
+The people must be real users of the site, because the dashboard builds its list of people from the site. Remove the dummy rows before real use, with `-Clear` or by deleting them from the list.
+
+Run both scripts with `pwsh -File <script> ...` if your shell cannot run `.ps1` files directly.
+
 **Policies** (document library). Add these columns:
 
 | Column | Internal name | Type | Notes |
