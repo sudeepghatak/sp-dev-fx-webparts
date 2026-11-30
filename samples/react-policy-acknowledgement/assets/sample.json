@@ -28,7 +28,26 @@
         "value": "1.23.2"
       }
     ],
-    "thumbnails": [],
+    "thumbnails": [
+      {
+        "type": "image",
+        "order": 100,
+        "url": "https://raw.githubusercontent.com/pnp/sp-dev-fx-webparts/main/samples/react-policy-acknowledgement/assets/my-policies-todo.png",
+        "alt": "Policy Acknowledgement web part showing the to-do list of policies"
+      },
+      {
+        "type": "image",
+        "order": 101,
+        "url": "https://raw.githubusercontent.com/pnp/sp-dev-fx-webparts/main/samples/react-policy-acknowledgement/assets/acknowledge-dialog.png",
+        "alt": "Acknowledge dialog with a link to the document and a confirmation checkbox"
+      },
+      {
+        "type": "image",
+        "order": 102,
+        "url": "https://raw.githubusercontent.com/pnp/sp-dev-fx-webparts/main/samples/react-policy-acknowledgement/assets/my-policies-completed.png",
+        "alt": "Completed tab showing acknowledged policies with dates"
+      }
+    ],
     "authors": [
       {
         "gitHubAccount": "sudeepghatak",

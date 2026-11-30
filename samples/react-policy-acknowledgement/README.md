@@ -10,6 +10,20 @@ A SharePoint Framework web part that lets staff confirm they have read policy do
 
 The web part ships with demo data turned on, so it renders a working example with no setup.
 
+## Screenshots
+
+**To-do list.** Staff see the policies they still need to confirm, with due dates and status.
+
+![My policies, to do](./assets/my-policies-todo.png)
+
+**Acknowledge dialog.** Each policy opens a dialog with a link to the document and an explicit confirmation.
+
+![Acknowledge dialog](./assets/acknowledge-dialog.png)
+
+**Completed.** Acknowledged policies show the date they were confirmed.
+
+![My policies, completed](./assets/my-policies-completed.png)
+
 ## Compatibility
 
 | | |
